@@ -1,5 +1,6 @@
 import * as teachersRepository from "../repositories/teachers.repository.js";
 import HTTPError from "../errorhandling/HTTPerror.js";
+import UpdateTeacherDto from "../dtos/updateTeacher.dto.js";
 
 export async function getAllTeachers(req, res) {
   const allTeachers = await teachersRepository.getAllTeachers();
@@ -27,9 +28,11 @@ export async function createTeacher(req, res) {
 
 // repo kender ikke 404, så den skal vi bruge her, hvis svaret er null og ikke et object
 export async function updateTeacher(req, res) {
-  const teacher = req.body;
+  const input = req.body;
   const id = req.params.id;
-  const result = await teachersRepository.updateTeacher(teacher, id);
+
+  const newTeacherData = UpdateTeacherDto.parse(input);
+  const result = await teachersRepository.updateTeacher(newTeacherData, id);
 
   if (result) {
     res.status(200).json(result);
