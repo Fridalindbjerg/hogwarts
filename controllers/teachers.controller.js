@@ -1,6 +1,6 @@
 import * as teachersRepository from "../repositories/teachers.repository.js";
 import HTTPError from "../errorhandling/HTTPerror.js";
-import UpdateTeacherDto from "../dtos/updateTeacher.dto.js";
+import * as teacherDtos from "../dtos/teachers.dto.js";
 
 export async function getAllTeachers(req, res) {
   const allTeachers = await teachersRepository.getAllTeachers();
@@ -31,7 +31,7 @@ export async function updateTeacher(req, res) {
   const input = req.body;
   const id = req.params.id;
 
-  const newTeacherData = UpdateTeacherDto.parse(input);
+  const newTeacherData = teacherDtos.UpdateTeacherDto.parse(input);
   const result = await teachersRepository.updateTeacher(newTeacherData, id);
 
   if (result) {

@@ -5,10 +5,10 @@ info:
 
 http:
   method: PUT
-  url: http://localhost:3000/students/2
+  url: http://localhost:3000/students/3
   body:
     type: json
-    data: '{"name":"frida","year":"5036","house":"ethus"}'
+    data: '{"name":"test","year":5036,"house":4}'
   auth: inherit
 
 settings:

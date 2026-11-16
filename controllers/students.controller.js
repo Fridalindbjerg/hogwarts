@@ -1,4 +1,5 @@
 import * as studentsRepository from "../repositories/students.repository.js";
+import * as studentDtos from "../dtos/students.dto.js";
 
 // GET all students
 export async function getAllStudents(req, res) {
@@ -21,14 +22,19 @@ export async function singleStudent(req, res) {
 // // CREATE new student
 export async function createStudent(req, res) {
   const student = req.body;
-  const result = await studentsRepository.createStudent(student);
+
+  const newStudentData = studentDtos.CreateStudentDto.parse(student);
+  const result = await studentsRepository.createStudent(newStudentData);
   res.json(result);
 }
 
 export async function updateStudent(req, res) {
   const student = req.body;
   const id = req.params.id;
-  const result = await studentsRepository.updateStudent(student, id);
+
+  const newStudentData = studentDtos.CreateStudentDto.parse(student);
+
+  const result = await studentsRepository.updateStudent(newStudentData, id);
 
   if (result) {
     res.status(200).json(result);

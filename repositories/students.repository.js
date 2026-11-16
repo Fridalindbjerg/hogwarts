@@ -16,17 +16,17 @@ export async function getStudentById(id) {
 }
 
 // pseudo: insert i tabel. return row [0] (1)
-export async function createStudent(student) {
+export async function createStudent(newStudentData) {
   const result = await pool.query(
     "INSERT INTO students (name, year, house) VALUES ($1, $2, $3) RETURNING name, year, house",
-    [student.name, student.year, student.house],
+    [newStudentData.name, newStudentData.year, newStudentData.house],
   );
   return result.rows[0];
 }
 
 export async function updateStudent(student, id) {
   const result = await pool.query(
-    "UPDATE teachers SET name = $1, year = $2 house = $3 WHERE id = $4 RETURNING name, year, house, id",
+    "UPDATE students SET name = $1, year = $2, house = $3 WHERE id = $4 RETURNING name, year, house, id",
     [student.name, student.year, student.house, id],
   );
   if (result.rowCount === 0) {
