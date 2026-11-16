@@ -1,4 +1,5 @@
 import * as coursesRepository from "../repositories/courses.repository.js";
+import * as CourseDtos from "../dtos/courses.dto.js";
 
 // GET all courses
 export async function getAllCourses(req, res) {
@@ -21,7 +22,9 @@ export async function getSingleCourse(req, res) {
 // CREATE new course
 export async function createCourse(req, res) {
   const course = req.body;
-  const result = await coursesRepository.createCourse(course);
+  const newCourseData = CourseDtos.CourseDto.parse(course);
+
+  const result = await coursesRepository.createCourse(newCourseData);
   res.json(result);
 }
 
@@ -29,7 +32,9 @@ export async function createCourse(req, res) {
 export async function updateCourse(req, res) {
   const course = req.body;
   const id = req.params.id;
-  const result = await coursesRepository.updateCourses(course, id);
+  const newCourseData = CourseDtos.CourseDto.parse(course);
+
+  const result = await coursesRepository.updateCourses(newCourseData, id);
 
   if (result) {
     res.status(200).json(result);

@@ -2,7 +2,7 @@ import { pool } from "../db.js";
 
 export async function getAllTeachers() {
   const result =
-    await pool.query(/*sql*/ `select teachers.id, teachers.name as teachers_name, houses.name as house from teachers 
+    await pool.query(/*sql*/ `select teachers.id, teachers.name as teachers_name, houses.name as house, teachers.employment_start, teachers.currently_active, teachers.deceased, from teachers 
 left join houses on teachers.house_id = houses.id`);
   console.log(result);
   return result.rows;

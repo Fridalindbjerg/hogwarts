@@ -17,19 +17,26 @@ export async function getCourseById(id) {
 
 //create course
 // pseudo: insert i tabel. return row [0] (1)
-export async function createCourse(course) {
+export async function createCourse(newCourseData) {
   const result = await pool.query(
-    "INSERT INTO courses (name, teacher, students) VALUES ($1, $2, $3) RETURNING name, teacher, students",
-    [course.name, course.teacher, course.students],
+    "INSERT INTO courses (name, teacher, students, type, level, school_year) VALUES ($1, $2, $3, $4, $5, $6) RETURNING name, teacher, students, type, level, school_year, id",
+    [
+      newCourseData.name,
+      newCourseData.teacher,
+      newCourseData.students,
+      newCourseData.type,
+      newCourseData.level,
+      newCourseData.school_year,
+    ],
   );
   return result.rows[0];
 }
 
 //update
-export async function updateCourses(course, id) {
+export async function updateCourses(newCourseData, id) {
   const result = await pool.query(
-    "UPDATE courses SET name = $1, teacher = $2, students = $3 WHERE id = $4 RETURNING name, teacher, students, id",
-    [course.name, course.teacher, course.students, id],
+    "UPDATE courses SET name = $1, teacher = $2, students = $3, type = $4, level = $5, school_year =  WHERE id = $4 RETURNING name, teacher, students, id",
+    [newCourseData.name, newCourseData.teacher, newCourseData.students, id],
   );
   if (result.rowCount === 0) {
     return null;

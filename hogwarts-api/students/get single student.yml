@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: http://localhost:3000/students/2
+  url: http://localhost:3000/students/4
   auth: inherit
 
 settings:

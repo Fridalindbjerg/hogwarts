@@ -43,6 +43,12 @@ export async function updateTeacher(req, res) {
   const id = req.params.id;
 
   const newTeacherData = teacherDtos.UpdateTeacherDto.parse(input);
+  if (
+    newTeacherData.currently_active === true &&
+    new Date(newTeacherData.employment_start) > new Date()
+  ) {
+    throw new HTTPError(400, "date is later than today");
+  }
   const result = await teachersRepository.updateTeacher(newTeacherData, id);
 
   if (result) {
