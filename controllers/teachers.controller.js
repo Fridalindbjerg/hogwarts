@@ -22,7 +22,18 @@ export async function getTeacherById(req, res) {
 //hvis ikke, smid status 500, database error
 export async function createTeacher(req, res) {
   const teacher = req.body;
-  const result = await teachersRepository.createTeacher(teacher);
+  const newteacherData = teacherDtos.CreateTeacherDto.parse(teacher);
+  // hvis active er true OG startdato er efter i dag:
+  //   send 400 Bad Request
+  // ellers: fortsæt og gem læreren
+  //lytter på newteacherData, fordi det er det vi har parset og ikke req.body, som er det rå ikke-parset
+  if (
+    newteacherData.currently_active === true &&
+    new Date(newteacherData.employment_start) > new Date()
+  ) {
+    throw new HTTPError(400, "date is later than today");
+  }
+  const result = await teachersRepository.createTeacher(newteacherData);
   res.json(result);
 }
 

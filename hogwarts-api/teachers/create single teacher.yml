@@ -8,7 +8,7 @@ http:
   url: http://localhost:3000/teachers
   body:
     type: json
-    data: '{ "name":"fridatest1","house":"hus"}'
+    data: '{ "name":"fridatest2","house_id":3,"employment_start":"2042-12-12","currently_active":false, "deceased":true}'
   auth: inherit
 
 settings:
