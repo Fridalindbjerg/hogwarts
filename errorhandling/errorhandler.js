@@ -8,7 +8,7 @@ export default (err, req, res, next) => {
   if (err.statusCode == 404) {
     error = "not found";
   } else if (err.statusCode == 400) {
-    error = "bad request";
+    error = "bad ostemad request";
   }
   res.status(statusCode).json({
     message: message,

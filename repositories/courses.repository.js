@@ -35,8 +35,16 @@ export async function createCourse(newCourseData) {
 //update
 export async function updateCourses(newCourseData, id) {
   const result = await pool.query(
-    "UPDATE courses SET name = $1, teacher = $2, students = $3, type = $4, level = $5, school_year =  WHERE id = $4 RETURNING name, teacher, students, id",
-    [newCourseData.name, newCourseData.teacher, newCourseData.students, id],
+    "UPDATE courses SET name = $1, teacher = $2, students = $3, type = $4, level = $5, school_year = $6 WHERE id = $7 RETURNING name, teacher, students, id",
+    [
+      newCourseData.name,
+      newCourseData.teacher,
+      newCourseData.students,
+      newCourseData.type,
+      newCourseData.level,
+      newCourseData.school_year,
+      id,
+    ],
   );
   if (result.rowCount === 0) {
     return null;
